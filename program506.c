@@ -1,0 +1,104 @@
+//Doubly linear Link list start
+// singly linear code is quite same for doubly linear just there are 20 or more new lines, to know new line we are writing dollar($) in front of it
+#include<stdio.h>
+#include<stdlib.h>
+
+#pragma pack(1)
+typedef struct node
+{
+    int data;
+    struct node *next;
+    struct node *previous;    //$
+}NODE , *PNODE, **PPNODE;
+
+void InsertFirst(PPNODE first,int iNo)
+{
+    PNODE newn  = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->data = iNo;
+    newn->next = NULL;  
+    newn->previous = NULL;      //$
+
+    if(*first == NULL)          //LL is empty
+    {
+        *first = newn;
+    }
+
+    else                        //LL contains atleast 1 node
+    {
+        newn ->next = *first;
+        (*first) ->previous = newn;        //$
+        *first = newn;
+
+    }
+
+}
+
+void InsertLast(PPNODE first,int iNo)
+{
+    PNODE newn = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->data = iNo;
+    newn->next = NULL;  
+    newn->previous = NULL;      //$
+
+    if(*first == NULL)          //LL is empty
+    {
+        *first = newn;
+    }
+
+    else                        //LL contains atleast 1 node
+    {
+        
+    }
+}    
+
+void DeletetFirst(PPNODE first)
+{}
+
+void DeleteLast(PPNODE first)
+{}
+
+void Display(PNODE first)
+{
+    printf("Elements of linked list are : \n");
+
+    while(first != NULL)
+    {
+        printf("%d\t",first -> data);
+        first = first ->next;
+    }
+    printf("\n");
+}
+
+int Count(PNODE first)
+{
+    return 0;
+}
+
+void InsertAtPos(PPNODE first,int iNo , int iPos)
+{}
+
+void DeleteAtPos(PPNODE first, int iPos)
+{}
+
+int main()
+{
+    PNODE head = NULL;
+    int iRet = 0;
+
+    InsertFirst(&head,51);
+    InsertFirst(&head,21);
+    InsertFirst(&head,11);
+    
+    Display(head);
+
+    iRet = Count(head);
+    printf("Number of nodes are : %d\n",iRet);
+
+    return EXIT_SUCCESS;
+}
